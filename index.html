@@ -40,7 +40,7 @@
 </style>
 </head>
 <body>
-<header>重量シール集計 <span style="font-size:12px;font-weight:normal">版23（11/26）</span></header>
+<header>重量シール集計 <span style="font-size:12px;font-weight:normal">版24（11/29）</span></header>
 
 <!-- 回収 -->
 <section id="tab-collect" class="on">
@@ -49,6 +49,7 @@
     <a class="big" style="display:block;text-align:center;text-decoration:none;padding:16px;font-size:20px;border-radius:10px;background:var(--main);color:#fff" href="shortcuts://run-shortcut?name=%E5%8F%B0%E7%B4%99%E3%82%92%E6%92%AE%E3%82%8B">📷 台紙を撮る</a>
     <a class="sub" style="display:block;text-align:center;text-decoration:none;padding:12px;margin-top:10px;border:1px solid var(--main);border-radius:10px;color:var(--main)" href="shortcuts://run-shortcut?name=%E5%8F%B0%E7%B4%99%E3%81%AE%E5%86%99%E7%9C%9F%E3%82%92%E8%AA%AD%E3%82%80">🖼 写真アプリの写真から読む</a>
     <button class="sub" onclick="pasteText()">📋 自動で開かないときは、ここで貼り付け</button>
+    <a class="sub" style="display:block;text-align:center;text-decoration:none;padding:12px;margin-top:10px;border:1px solid var(--main);border-radius:10px;color:var(--main)" href="shortcuts://run-shortcut?name=%E5%8F%B0%E7%B4%99%E3%81%AE%E5%A4%9C%E3%81%BE%E3%81%A8%E3%82%81">🌙 最近の写真から台紙を探してまとめる</a>
   </div>
   <div class="card"><b>📒 最近の記録</b><div id="recent"></div></div>
   <div class="card">
@@ -562,7 +563,7 @@ function fromShortcut(){
   $('status').innerHTML=`<b>✅ 自動で記録しました</b><br>${d}　${esc(st)}<br>撮影した時点の台紙：${sp.n}枚　${sp.kg.toFixed(2)}kg<br>（前回から増えた分：${add.length}枚　${kgs(add)}kg）<br><br>写真と見比べて違っていたら、「記録」の画面で消して撮り直してください。`;
 }
 // iPhoneは公開先のページを10分ほど覚えているので、開いたときに新しい版があるかを確かめ、あれば読み直す
-const MYVER=23;
+const MYVER=24;
 async function newer(){
   try{
     const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'});
